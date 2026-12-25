@@ -11,7 +11,12 @@ LINE = (
 
 
 def entry_text() -> str:
-    """Return the single excuse line, checked against the 160-char cap."""
+    """Return the single excuse line, checked against the 160-char cap.
+
+    The gate wants 1 to 160 UTF-8 characters and not only white space,
+    so the line is asserted here before it is written anywhere.
+    """
+    assert LINE.strip(), "excuse must not be blank"
     assert 1 <= len(LINE) <= 160, len(LINE)
     return LINE + "\n"
 
